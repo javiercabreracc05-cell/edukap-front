@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Botones que se encuentran a la izquierda (probar imagenes!!!)  -->
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.edukap.front.controller.MainLayoutController">
+
+ 
+ 
+ 
+    <left>
+        <VBox spacing="15" styleClass="sidebar">
+            <padding>
+                <Insets top="25" right="15" bottom="20" left="15"/>
+            </padding>
+            
+            
+            <Label text="EduKap"  styleClass="logo"/>
+            <Button text="Panel"  styleClass="botonNavegacion"   onAction="#abrirPanel"/>
+            <Button text="Cursos"  styleClass="botonNavegacion"  onAction="#abrirCursos"/>
+            <Button text="Asignaturas"  styleClass="botonNavegacion"  onAction="#abrirAsignaturas"/>
+            <Button text="Alumnos"  styleClass="botonNavegacion"  onAction="#abrirAlumnos"/>
+            <Button text="Registro"   styleClass="botonNavegacion"  onAction="#abrirRegistro"/>
+            <Button text="Informes"  styleClass="botonNavegacion"  onAction="#abrirInformes"/>
+            <Button text="Configuración"  styleClass="botonNavegacion"  onAction="#abrirConfiguracion"/>
+        </VBox>
+    </left>
+
+    <!-- Esto es el fondo que se pone al pulsar  -->
+    <center>
+        <StackPane fx:id="contenedorPrincipal" styleClass="contenedor-principal"/>
+    </center>
+</BorderPane>

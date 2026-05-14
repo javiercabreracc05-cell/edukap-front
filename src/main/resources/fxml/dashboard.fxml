@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<!-- Quitar los comentarios esto es solo para que se va visual, ver si 
+se ve bien 
+ -->
+ 
+ 
+<!-- se ve bien , probar las otras
+ -->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.edukap.front.controller.DashboardController"
+      spacing="25"
+      styleClass="dashboard">
+    <Label fx:id="lblTitulo"  text="Panel de Control" styleClass="titulo-principal"/>
+    <Label fx:id="lblSubtitulo"  text="Rendimiento de todos los alumnos - Resumen" styleClass="subtitulo"/>
+ 
+ 
+ 
+    <HBox styleClass="cajaTarjetas">
+    
+    
+        <VBox prefWidth="290"  prefHeight="130" styleClass="card">
+            <Label text="Total Estudiantes" styleClass="tituloKpi"/>
+            <Label fx:id="lblTotalEstudiantes" text="2" styleClass="kpi-azul"/>
+        </VBox>
+        
+        
+        <VBox prefWidth="290" prefHeight="130" styleClass="card">
+            <Label text="Calificación Promedio" styleClass="tituloKpi"/>
+            <Label fx:id="lblCalificacionPromedio" text="8" styleClass="kpi-verde"/>
+        </VBox>
+        <VBox prefWidth="290" prefHeight="130" styleClass="card">
+            <Label text="Asistencia Promedio" styleClass="tituloKpi"/>
+            <Label fx:id="lblAsistenciaPromedio" text="99%" styleClass="kpi-verde"/>
+        </VBox>
+        
+        
+        <VBox prefWidth="290" prefHeight="130" styleClass="card">
+            <Label text="Cursos Activos" styleClass="tituloKpi"/>
+            <Label fx:id="lblCursosActivos" text="4" styleClass="kpi-azul"/>
+        </VBox>
+        
+        
+    </HBox>
+
+
+    <VBox prefWidth="900" prefHeight="420" styleClass="grafica">
+        <Label text="Promedio por Curso" styleClass="titulo-principal"
+               style="-fx-font-size: 18px;"/>
+        <BarChart fx:id="graficoCursos"  prefHeight="330"  legendVisible="false">
+            <xAxis>
+                <CategoryAxis/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis lowerBound="0" upperBound="10" tickUnit="1"/>
+            </yAxis>
+        </BarChart>
+    </VBox>
+
+</VBox>

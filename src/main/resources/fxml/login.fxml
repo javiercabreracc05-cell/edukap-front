@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           styleClass="fondo"
+           fx:controller="com.edukap.front.controller.LoginController">
+
+
+    <VBox alignment="CENTER"
+          spacing="12"
+          styleClass="login">
+
+        <padding>
+   		<Insets topRightBottomLeft="30"/>
+		</padding>
+
+        <Label fx:id="lblTitulo" text="Edukap" styleClass="titulo"/>
+        <Label fx:id="lblSubtitulo" text="Iniciar sesión" styleClass="subtitulo-login"/>
+
+        <TextField fx:id="txtUsuario" promptText="Usuario" maxWidth="260"/>
+        <PasswordField fx:id="pwdContrasena" promptText="Contraseña" maxWidth="260"/>
+
+
+		<Label fx:id="lblError" text="" maxWidth="260" styleClass="error"/>
+        <Button fx:id="btnEntrar"
+                text="Entrar"
+                maxWidth="260"
+                styleClass="boton-entrar"
+                onAction="#onClickEntrar"/>
+
+
+
+    </VBox>
+</StackPane>
