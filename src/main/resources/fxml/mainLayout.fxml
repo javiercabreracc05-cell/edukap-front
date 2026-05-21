@@ -27,8 +27,7 @@
             <Button text="Asignaturas"  styleClass="botonNavegacion"  onAction="#abrirAsignaturas"/>
             <Button text="Alumnos"  styleClass="botonNavegacion"  onAction="#abrirAlumnos"/>
             <Button text="Registro"   styleClass="botonNavegacion"  onAction="#abrirRegistro"/>
-            <Button text="Informes"  styleClass="botonNavegacion"  onAction="#abrirInformes"/>
-            <Button text="Configuración"  styleClass="botonNavegacion"  onAction="#abrirConfiguracion"/>
+           
         </VBox>
     </left>
 

@@ -53,17 +53,4 @@ public class MainLayoutController {
     
     }
 
-    @FXML
-    private void abrirInformes(){
-        PantallasManager.cargarPantalla("informes.fxml");
-    
-    }
-    
-    
-    @FXML
-    private void abrirConfiguracion() {
-        PantallasManager.cargarPantalla("configuracion.fxml");
-
-    }
-
 }

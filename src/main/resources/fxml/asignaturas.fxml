@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml">
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.edukap.front.controller.AsignaturaController"
+      styleClass="contenedor-principal"
+      spacing="25">
 
-    <Label text="ASIGNATURAS FUNCIONA"/>
+    <Label text="Gestión de Asignaturas"
+           styleClass="titulo-principal" />
+
+    <Label text="Administra las asignaturas del centro educativo"
+           styleClass="subtitulo" />
+
+    <Button text="+ Agregar Asignatura"
+            onAction="#abrirNuevaAsignatura"
+            styleClass="btnAsignar" />
+
+    <FlowPane fx:id="verAsignatura"
+              hgap="25"
+              vgap="25" />
 
 </VBox>
+

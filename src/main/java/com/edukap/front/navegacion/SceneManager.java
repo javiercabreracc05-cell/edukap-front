@@ -29,10 +29,12 @@ public class SceneManager {
     private static void cambiarEscena(String ruta,int ancho,int alto){
       
     	
+    	
     	try {
             Parent vista = FXMLLoader.load(SceneManager.class.getResource(ruta));
             Scene escena = new Scene(vista, ancho, alto);
 
+            
             
             
             escena.getStylesheets().add(

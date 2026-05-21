@@ -1,13 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<!-- pantalla gestion alumnos -->
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      spacing="10">
+      fx:controller="com.edukap.front.controller.AlumnosController"
+      spacing="22"
+      styleClass="contenedor-principal">
+
+    <VBox spacing="6">
+        <Label text="Gestión de Alumnos" styleClass="titulo-principal"/>
+        <Label text="Administra y monitoriza a los estudiantes" styleClass="subtitulo"/>
+    </VBox>
+    
+    
+
+    <!-- kpis -->
+    <HBox spacing="18">
+        <VBox styleClass="card" prefWidth="255">
+            <Label text="Total Alumnos" styleClass="tituloKpi"/>
+            <Label fx:id="lblTotalAlumnos" text="0" styleClass="kpi-azul"/>
+        </VBox>
+        <VBox styleClass="card" prefWidth="243">
+            <Label text="Media General" styleClass="tituloKpi"/>
+            <Label fx:id="lblMediaGeneral" text="0.0" styleClass="kpi-azul"/>
+        </VBox>
+        
+        
+        
+    
+        <VBox styleClass="card" prefWidth="255">
+            <Label text="Asistencia Media" styleClass="tituloKpi"/>
+            <Label fx:id="lblAsistenciaMedia" text="0%" styleClass="kpi-verde"/>
+        </VBox>
+        <VBox styleClass="card" prefWidth="237">
+            <Label text="Necesitan Apoyo" styleClass="tituloKpi"/>
+            <Label fx:id="lblNecesitanApoyo" text="0" styleClass="kpi-rojo"/>
+        </VBox>
+    </HBox>
 
 
-    <Label text="Prueba pantalla alumno"
-           styleClass="titulo-principal"/>
+
+    <!-- filtros -->
+    <HBox spacing="12">
+        <Button fx:id="btnAgregarAlumno" text="+ Agregar Alumno" styleClass="btnAsignar"/>
+        <ComboBox fx:id="comboCursos" promptText="Todos los cursos" prefWidth="185" styleClass="contadorAzul" onAction="#buscarAlumno"/>
+        <Pane prefWidth="200"/>
+        <TextField fx:id="txtBuscarAlumno" promptText="Buscar alumno..." prefWidth="253" onAction="#buscarAlumno"/>
+    </HBox>
+
+    <!-- mirar esto poque no quedaba bien -->
+    <TableView fx:id="tablaAlumnos" prefHeight="440">
+        <columns>
+            <TableColumn fx:id="colAlumno" text="Alumno" prefWidth="287"/>
+            <TableColumn fx:id="colCurso" text="Curso" prefWidth="173"/>
+            <TableColumn fx:id="colAsignaturas" text="Asignaturas" prefWidth="285"/>
+            <TableColumn fx:id="colMedia" text="Media" prefWidth="122"/>
+            <TableColumn fx:id="colAsistencia" text="Asistencia" prefWidth="138"/>
+            <TableColumn fx:id="colAccion" text="Acción" prefWidth="170"/>
+        </columns>
+    </TableView>
 </VBox>

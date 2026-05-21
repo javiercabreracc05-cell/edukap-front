@@ -1,17 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
-
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<!-- registro de notas y asistencia -->
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      spacing="15">
+      fx:controller="com.edukap.front.controller.RegistroController"
+      spacing="22"
+      styleClass="contenedor-principal">
 
-    <Label text=" Registro Académico"
-           styleClass="titulo-principal"/>
+   
+    <VBox spacing="6">
+        <Label text="Registro de Notas y Asistencias" styleClass="titulo-principal"/>
+        <Label text="Registra las calificaciones y asistencias de los estudiantes" styleClass="subtitulo"/>
+    </VBox>
+
+    <!-- boton -->
+    <HBox spacing="12">
+        <Button fx:id="btnModoNotas" text="Registro de Notas" styleClass="btnAsignar" onAction="#mostrarNotas"/>
+        <Button fx:id="btnModoAsistencia" text="Registro de Asistencia" styleClass="btnAsignar" onAction="#mostrarAsistencia"/>
+    </HBox>
+
+    <!--tabla de nots -->
+    <VBox fx:id="panelNotas" spacing="18" styleClass="card">
+        <Label text="Seleccionar Alumno y Asignatura" styleClass="tituloKpi"/>
+
+        <HBox spacing="12">
+            <ComboBox fx:id="comboCursoNotas" promptText="Curso" prefWidth="183" styleClass="contadorAzul"/>
+            <ComboBox fx:id="comboAlumnoNotas" promptText="Selecciona un alumno" prefWidth="240" styleClass="contadorAzul"/>
+            <ComboBox fx:id="comboAsignaturaNotas" promptText="Selecciona una asignatura" prefWidth="235" styleClass="contadorAzul"/>
+        </HBox>
+
+        <Button text="Buscar Ficha" styleClass="btnAsignar" onAction="#buscarFichaNotas"/>
+
+        <VBox fx:id="panelEditarNotas" spacing="15">
+
+
+            <Label text="1ª Evaluación" styleClass="tituloKpi"/>
+            <HBox spacing="10">
+                <TextField fx:id="nota1Eval1" promptText="Nota 1" prefWidth="80"/>
+                <TextField fx:id="nota2Eval1" promptText="Nota 2" prefWidth="75"/>
+                <TextField fx:id="nota3Eval1" promptText="Nota 3" prefWidth="80"/>
+                <TextField fx:id="nota4Eval1" promptText="Nota 4" prefWidth="75"/>
+                <TextField fx:id="nota5Eval1" promptText="Nota 5" prefWidth="80"/>
+                <TextField fx:id="nota6Eval1" promptText="Nota 6" prefWidth="75"/>
+                <TextField fx:id="nota7Eval1" promptText="Nota 7" prefWidth="80"/>
+            </HBox>
+            <Label fx:id="mediaEval1" text="Media 1ª Evaluación: 0.0" styleClass="subtitulo"/>
+
+
+            <Label text="2ª Evaluación" styleClass="tituloKpi"/>
+            <HBox spacing="10">
+                <TextField fx:id="nota1Eval2" promptText="Nota 1" prefWidth="75"/>
+                <TextField fx:id="nota2Eval2" promptText="Nota 2" prefWidth="80"/>
+                <TextField fx:id="nota3Eval2" promptText="Nota 3" prefWidth="75"/>
+                <TextField fx:id="nota4Eval2" promptText="Nota 4" prefWidth="80"/>
+                <TextField fx:id="nota5Eval2" promptText="Nota 5" prefWidth="75"/>
+                <TextField fx:id="nota6Eval2" promptText="Nota 6" prefWidth="80"/>
+                <TextField fx:id="nota7Eval2" promptText="Nota 7" prefWidth="75"/>
+            </HBox>
            
            
-    <Label text="Control de notas y asitencia "
-           styleClass="subtitulo"/>
+           
+            <Label fx:id="mediaEval2" text="Media 2ª Evaluación: 0.0" styleClass="subtitulo"/>
+
+           <Label text="3ª Evaluación" styleClass="tituloKpi"/>
+            <HBox spacing="8">
+                <TextField fx:id="nota1Eval3" promptText="Nota 1" prefWidth="80"/>
+                <TextField fx:id="nota2Eval3" promptText="Nota 2" prefWidth="80"/>
+                <TextField fx:id="nota3Eval3" promptText="Nota 3" prefWidth="75"/>
+                <TextField fx:id="nota4Eval3" promptText="Nota 4" prefWidth="80"/>
+                <TextField fx:id="nota5Eval3" promptText="Nota 5" prefWidth="75"/>
+                <TextField fx:id="nota6Eval3" promptText="Nota 6" prefWidth="80"/>
+                <TextField fx:id="nota7Eval3" promptText="Nota 7" prefWidth="75"/>
+            </HBox>
+            <Label fx:id="mediaEval3" text="Media 3ª Evaluación: 0.0" styleClass="subtitulo"/>
+
+            <Button text="Guardar Notas" styleClass="btnAsignar" onAction="#guardarNotas"/>
+        </VBox>
+    </VBox>
+
+    <!-- Botones -->
+    <VBox fx:id="panelAsistencia" spacing="18" styleClass="card">
+        <Label text="Registrar Asistencia" styleClass="tituloKpi"/>
+
+        <HBox spacing="12">
+            <ComboBox fx:id="comboCursoAsistencia" promptText="Curso" prefWidth="183" styleClass="contadorAzul"/>
+            <ComboBox fx:id="comboAlumnoAsistencia" promptText="Selecciona un alumno" prefWidth="240" styleClass="contadorAzul"/>
+            <DatePicker fx:id="dateFechaAsistencia" prefWidth="178"/>
+        </HBox>
+
+        <HBox spacing="12">
+            <Button fx:id="btnAsistio" text="Asistió" styleClass="btnAsignar"/>
+            <Button fx:id="btnNoAsistio" text="No asistió" styleClass="btnEliminar"/>
+            <Button text="Guardar Asistencia" styleClass="btnAsignar" onAction="#guardarAsistencia"/>
+        </HBox>
+        
+        
+        
+        
+
+        <!-- tabla  de asistencias -->
+        <Label text="Historial de Asistencias" styleClass="tituloKpi"/>
+        <TableView fx:id="tablaAsistencias" prefHeight="253">
+            <columns>
+                <TableColumn fx:id="colFecha" text="Fecha" prefWidth="193"/>
+                <TableColumn fx:id="colAlumnoAsistencia" text="Alumno" prefWidth="287"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="193"/>
+            </columns>
+        </TableView>
+    </VBox>
+
 </VBox>

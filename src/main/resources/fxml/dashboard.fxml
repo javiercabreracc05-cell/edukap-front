@@ -53,7 +53,7 @@ se ve bien
 
 
     <VBox prefWidth="900" prefHeight="420" styleClass="grafica">
-        <Label text="Promedio por Curso" styleClass="titulo-principal"
+        <Label text="Promedio General" styleClass="titulo-principal"
                style="-fx-font-size: 18px;"/>
         <BarChart fx:id="graficoCursos"  prefHeight="330"  legendVisible="false">
             <xAxis>
